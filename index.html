@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal de Estudos | Fundação Florestal 2026 – Técnico Ambiental</title>
+    <meta name="description" content="Plataforma completa de estudos para o concurso da Fundação Florestal 2026 – Cargo: Técnico Ambiental. Conteúdo, flashcards, quizzes e cronograma.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Sidebar Navigation -->
+    <nav class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">🌱</div>
+            <div>
+                <div class="brand-text">FF 2026</div>
+                <div class="brand-sub">Técnico Ambiental</div>
+            </div>
+        </div>
+
+        <div class="nav-group-title">Principal</div>
+        <ul class="nav-links">
+            <li><a class="nav-link active" data-target="dashboard"><span class="nav-icon">📊</span> Dashboard</a></li>
+            <li><a class="nav-link nav-link-lightning" data-target="relampago"><span class="nav-icon">⚡</span> Modo Relâmpago</a></li>
+            <li><a class="nav-link" data-target="modulos"><span class="nav-icon">📚</span> Módulos</a></li>
+            <li><a class="nav-link" data-target="edital"><span class="nav-icon">✅</span> Edital</a></li>
+            <li><a class="nav-link" data-target="cronograma"><span class="nav-icon">📅</span> Cronograma</a></li>
+            <li><a class="nav-link" data-target="redacao"><span class="nav-icon">✍️</span> Redação</a></li>
+        </ul>
+
+        <div class="streak-badge" id="streak-badge">
+            <div class="streak-value" id="streak-value">0 🔥</div>
+            <div class="streak-label">Dias seguidos</div>
+        </div>
+
+        <button class="theme-toggle" id="theme-toggle" onclick="toggleTheme()">
+            <span id="theme-toggle-icon">🌙</span> <span id="theme-toggle-label">Modo escuro</span>
+        </button>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- ========== DASHBOARD ========== -->
+        <section id="dashboard" class="section active">
+            <div class="page-header">
+                <h1>Olá, Futuro Técnico Ambiental! 🌿</h1>
+                <p class="subtitle">Sua aprovação começa aqui. Um dia de cada vez.</p>
+            </div>
+
+            <div class="glass-card lightning-banner" id="lightning-banner" onclick="goToLightning()"></div>
+
+            <div class="dashboard-grid">
+                <!-- Countdown -->
+                <div class="glass-card">
+                    <div class="card-title">⏳ Contagem Regressiva</div>
+                    <div style="font-size: 0.85rem; color: var(--text-muted);">Prova: 30 de Agosto de 2026</div>
+                    <div class="countdown-container" id="countdown"></div>
+                </div>
+
+                <!-- Pomodoro Timer -->
+                <div class="glass-card">
+                    <div class="card-title">🍅 Pomodoro</div>
+                    <div class="pomodoro-display">
+                        <div class="pomodoro-time" id="pomodoro-time">25:00</div>
+                        <div class="pomodoro-status" id="pomodoro-status">Pronto para focar!</div>
+                        <div class="pomodoro-buttons">
+                            <button class="btn btn-primary" id="pomodoro-start" onclick="togglePomodoro()">▶ Iniciar</button>
+                            <button class="btn btn-secondary" onclick="resetPomodoro()">↻ Resetar</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Progress + XP -->
+            <div class="dashboard-grid">
+                <div class="glass-card">
+                    <div class="card-title">📈 Progresso do Edital</div>
+                    <div class="progress-container">
+                        <div class="progress-header">
+                            <span>Concluído</span>
+                            <span id="progress-text">0%</span>
+                        </div>
+                        <div class="progress-bar-bg">
+                            <div class="progress-bar-fill" id="progress-bar"></div>
+                        </div>
+                    </div>
+                    <div class="xp-section">
+                        <div class="xp-header">
+                            <span class="xp-level" id="xp-level">🏅 Nível 1 – Iniciante</span>
+                            <span class="xp-points" id="xp-points">0 XP</span>
+                        </div>
+                        <div class="xp-bar-bg">
+                            <div class="xp-bar-fill" id="xp-bar" style="width: 0%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Daily Goals -->
+                <div class="glass-card">
+                    <div class="card-title">🎯 Metas do Dia</div>
+                    <div id="daily-goals"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== MODO RELÂMPAGO ========== -->
+        <section id="relampago" class="section">
+            <div class="page-header">
+                <h1>⚡ Modo Relâmpago — Revisão Total em 1 Dia</h1>
+                <p class="subtitle">Os 25 tópicos do edital, em blocos cronometrados, com cola definitiva, simulado geral e as dicas que fazem diferença na hora H.</p>
+            </div>
+
+            <div class="glass-card lightning-banner" id="lightning-banner-2"></div>
+
+            <div class="glass-card">
+                <div class="card-title">🕐 Cronograma do Dia</div>
+                <p style="color: var(--text-muted); font-size: 0.88rem; margin-bottom: 1.25rem;">Siga a ordem. Cada bloco cobre 2–4 módulos de forma rápida (revisão, não primeira leitura). Clique no nome de um módulo para abri-lo direto.</p>
+                <div class="lightning-timeline" id="lightning-timeline"></div>
+            </div>
+
+            <div class="glass-card">
+                <div class="cheat-header">
+                    <div class="card-title" style="margin-bottom: 0;">📋 Cola Definitiva — Ultra-Resumo dos 25 Tópicos</div>
+                    <div class="cheat-actions">
+                        <input type="text" id="cheat-search" placeholder="🔎 Buscar termo..." oninput="filterCheatSheet(this.value)">
+                        <button class="btn btn-secondary btn-small" onclick="toggleAllCheat(true)">Expandir tudo</button>
+                        <button class="btn btn-secondary btn-small" onclick="toggleAllCheat(false)">Recolher tudo</button>
+                    </div>
+                </div>
+                <div id="cheat-sheet-container"></div>
+            </div>
+
+            <div class="glass-card">
+                <div class="card-title">🎯 Simulado Relâmpago (todas as matérias, embaralhado)</div>
+                <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1rem;">Reúne todas as questões dos 25 módulos em uma prova só. Use no fim do dia de revisão — é o seu termômetro real antes da prova.</p>
+                <div id="lightning-quiz-intro">
+                    <button class="btn btn-primary" onclick="startLightningQuiz()">▶ Iniciar Simulado Geral</button>
+                </div>
+                <div id="lightning-quiz-area"></div>
+            </div>
+
+            <div class="glass-card">
+                <div class="card-title">💡 Dicas e Truques de Prova</div>
+                <div id="lightning-tips-container"></div>
+            </div>
+        </section>
+
+        <!-- ========== MÓDULOS ========== -->
+        <section id="modulos" class="section">
+            <!-- Modules List View -->
+            <div id="modules-list-view">
+                <div class="page-header">
+                    <h1>Módulos de Estudo 📚</h1>
+                    <p class="subtitle">Clique em um módulo para estudar. Cada um tem resumo, flashcards, quiz e mnemônicos.</p>
+                </div>
+
+                <div class="module-search-bar">
+                    <input type="text" id="module-search" placeholder="🔎 Buscar módulo (ex: SNUC, crase, resíduos...)" oninput="filterModules(this.value)">
+                </div>
+
+                <div class="nav-group-title" style="margin-bottom: 0.75rem; padding: 0;">CONHECIMENTOS GERAIS</div>
+                <div class="modules-grid" id="modules-gerais-grid"></div>
+
+                <div class="nav-group-title" style="margin-top: 2rem; margin-bottom: 0.75rem; padding: 0;">CONHECIMENTOS ESPECÍFICOS</div>
+                <div class="modules-grid" id="modules-especificos-grid"></div>
+            </div>
+
+            <!-- Module Detail View -->
+            <div id="module-viewer" class="module-viewer">
+                <div class="back-btn" onclick="closeModuleViewer()">← Voltar aos módulos</div>
+
+                <div class="module-viewer-header">
+                    <div class="module-viewer-icon" id="viewer-icon"></div>
+                    <div>
+                        <div class="module-viewer-title" id="viewer-title"></div>
+                    </div>
+                </div>
+
+                <!-- Tabs -->
+                <div class="tabs" id="module-tabs">
+                    <button class="tab active" data-tab="resumo" onclick="switchTab('resumo', this)">📝 Resumo</button>
+                    <button class="tab" data-tab="flashcards" onclick="switchTab('flashcards', this)">🃏 Flashcards</button>
+                    <button class="tab" data-tab="quiz" onclick="switchTab('quiz', this)">❓ Quiz</button>
+                    <button class="tab" data-tab="mnemonicos" onclick="switchTab('mnemonicos', this)">🧠 Mnemônicos</button>
+                </div>
+
+                <!-- Tab: Resumo -->
+                <div id="tab-resumo" class="tab-content active"></div>
+
+                <!-- Tab: Flashcards -->
+                <div id="tab-flashcards" class="tab-content">
+                    <div class="flashcard-area">
+                        <div class="flashcard-counter" id="flashcard-counter"></div>
+                        <div class="flashcard" id="flashcard" onclick="flipFlashcard()">
+                            <div class="flashcard-inner" id="flashcard-inner">
+                                <div class="flashcard-front">
+                                    <div class="flashcard-label">Pergunta</div>
+                                    <div class="flashcard-text" id="flashcard-front-text"></div>
+                                    <div class="flashcard-hint">Clique para ver a resposta</div>
+                                </div>
+                                <div class="flashcard-back">
+                                    <div class="flashcard-label">Resposta</div>
+                                    <div class="flashcard-text" id="flashcard-back-text"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flashcard-nav">
+                            <button class="btn btn-secondary btn-small" onclick="prevFlashcard()">← Anterior</button>
+                            <button class="btn btn-primary btn-small" onclick="nextFlashcard()">Próximo →</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab: Quiz -->
+                <div id="tab-quiz" class="tab-content">
+                    <div class="quiz-area" id="quiz-area"></div>
+                </div>
+
+                <!-- Tab: Mnemônicos -->
+                <div id="tab-mnemonicos" class="tab-content"></div>
+            </div>
+        </section>
+
+        <!-- ========== EDITAL VERTICALIZADO ========== -->
+        <section id="edital" class="section">
+            <div class="page-header">
+                <h1>Edital Verticalizado ✅</h1>
+                <p class="subtitle">Marque cada tópico conforme for dominando o conteúdo.</p>
+            </div>
+
+            <div class="glass-card">
+                <div class="checklist-category">
+                    <div class="checklist-category-title">📚 Conhecimentos Gerais</div>
+                    <div class="checklist-grid" id="checklist-gerais"></div>
+                </div>
+
+                <div class="checklist-category" style="margin-top: 2rem;">
+                    <div class="checklist-category-title">🌿 Conhecimentos Específicos</div>
+                    <div class="checklist-grid" id="checklist-especificos"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== CRONOGRAMA ========== -->
+        <section id="cronograma" class="section">
+            <div class="page-header">
+                <h1>Cronograma – 10 Semanas 📅</h1>
+                <p class="subtitle">Seu roteiro passo a passo até a aprovação. Pouco tempo até a prova? Use o <a href="#" onclick="goToLightning(); return false;" style="color: var(--primary-dark); font-weight: 700;">Modo Relâmpago ⚡</a> em vez disso.</p>
+            </div>
+            <div class="schedule-grid" id="schedule-container"></div>
+        </section>
+
+        <!-- ========== REDAÇÃO ========== -->
+        <section id="redacao" class="section">
+            <div class="page-header">
+                <h1>Preparação para a Discursiva ✍️</h1>
+                <p class="subtitle">Dicas de ouro e temas para praticar.</p>
+            </div>
+
+            <div class="glass-card">
+                <div class="card-title">💡 Dicas Estruturais</div>
+                <div class="essay-tip"><span>📌</span><span><strong>Tema Ambiental:</strong> Espere um tema ligado às funções da Fundação Florestal (UCs, queimadas, saneamento, biodiversidade).</span></div>
+                <div class="essay-tip"><span>📐</span><span><strong>Estrutura:</strong> Dissertação argumentativa clássica → Introdução (tese) + 2 Desenvolvimentos (argumentos) + Conclusão (proposta de intervenção).</span></div>
+                <div class="essay-tip"><span>📜</span><span><strong>Repertório:</strong> Cite leis (SNUC, PNMA, CF Art. 225), dados do IBGE ou INPE, e acordos internacionais (Paris, Biodiversidade).</span></div>
+                <div class="essay-tip"><span>🔗</span><span><strong>Conectivos:</strong> Use "Ademais", "Outrossim", "Em contrapartida", "Nessa perspectiva", "Sob essa ótica" para coesão.</span></div>
+                <div class="essay-tip"><span>⚠️</span><span><strong>Evite:</strong> Gírias, primeira pessoa do singular, generalizações sem embasamento, fugir do tema proposto.</span></div>
+            </div>
+
+            <div class="glass-card">
+                <div class="card-title">📝 Temas para Prática</div>
+                <div id="essay-container"></div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast"></div>
+
+    <!-- Scripts -->
+    <script src="modules_gerais.js"></script>
+    <script src="modules_leis.js"></script>
+    <script src="modules_tecnico.js"></script>
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
